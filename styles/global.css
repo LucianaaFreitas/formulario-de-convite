@@ -41,12 +41,12 @@
 
   /* fonts */
   --font-leckerli: 'Leckerli One';
-  --logo: 400 2.5rem var(--font-leckerli);
+  --logo: 400 2.5rem/1.5 var(--font-leckerli);
 
 
   --font-baloo: 'Baloo 2', cursive;
-  --heading-md: 700 1.75rem/auto var(--font-baloo);
-  --heading-sm: 700 1.125rem/auto var(--font-baloo);
+  --heading-md: 700 1.75rem/1.5 var(--font-baloo);
+  --heading-sm: 600 1.130rem/1.5 var(--font-baloo);
 
   --font-open-sans: 'Open Sans', sans-serif;
   --body-md: 300 1rem/1.5 var(--font-open-sans);

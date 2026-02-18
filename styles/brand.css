@@ -1,24 +1,31 @@
 body {
-  background-color: var(--shape-background);
-  padding: 20px;
-  display: flex;
+  height: 100vh; /* ocupa a tela toda */
+  display: flex; /* coloca filhos lado a lado (aside|main) */
   gap: 20px;
-  align-items: flex-start;
-  height: 100%;
-  overflow: hidden;
 
+  padding: 20px;
+  background-color: var(--shape-background);
+  
   color: var(--text-body);
   font: var(--body-md);
 
+  overflow: hidden; /*evita rolagem estranha*/
+
+}
+
+/* Marca, lado esquerdo */
+aside{
+  width: 400px; /* largura fixa*/
+  height: 100%;
 }
 
 .brand{
-  position: relative;
-  overflow: hidden;
+  height: 100%;
   background-color: var(--shape-body);
   border-radius: 20px;
-  height: 95vh;
-
+  overflow: hidden;
+  position: relative;
+  
 
   & .title{
     padding: 16px 16px 0 16px;
@@ -56,56 +63,113 @@ body {
 }
 
 main{
+  flex: 1; /*ocupa o espaço restante*/
   height: 100%;
-  color: var(--text-heading);
-  border-radius: 20px;
+
   background-color: var(--shape-body);
+  border-radius: 20px;
+
   padding: 20px;
-  height: 100%;
-  width: 100%;
-  display: flex;
-  flex-direction: row;
+
+  overflow: auto; /*scrool só aqui*/
 
 }
 
 .formularios {
-  padding: 80px;
+  max-width: 720px;
+  margin: 0 auto; /*centraliza*/
+  padding: 40px;
+  
   display: flex;
   flex-direction: column;
   gap: 15px;
-  flex: 1;
+
+}
+
+h2, span {
+  color: var(--text-heading);
+}
+
+h2{
+  font: var(--heading-md);
+}
+
+span{
+  font: var(--heading-sm);
+
 }
 
 .legenda{
   display: flex;
-  gap: 10px;
+  gap: 11px;
   align-items:flex-end;
 
   & img{
     width: 24px;
   }
-  & p{
-    color: ;
-  }
+  
 }
-
 
 .input-geral{
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
   color: var(--text-body);
   width: 100%;
 
-  & input{
-    width: 100%;
-    font: var(--body-md);
-    padding: 8px;
-    border-radius: 8px;
-    background-color: var(--input-base) ;
-    border: solid 1px var(--input-stroke);
-  }
 }
+
+.input-geral input{
+  width: 100%;
+  height: 48px;/*define altura padrão*/
+
+  padding: 0 16px; /*espaço interno horizontal*/
+  
+  border-radius: 10px;
+  border: solid 1px var(--input-stroke);
+  
+  background-color: var(--input-base) ;
+  color: var(--text-heading);
+
+  font: var(--body-md);
+
+  outline: none; /*remove as bordas azuis, padrão*/
+
+  transition: border 0.2s ease, box-shadow 0.2s ease; /*animação suave*/
+
+
+}
+
+.input-geral input:focus{
+  border: 1px solid var(--brand-light);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+
+}
+
+.input-geral input::placeholder{
+  color: var(--text-body);
+  opacity: 0.6;
+}
+
+
+
+.input-geral label{
+  font-size: 14px;
+  color: var(--text-body);
+}
+
+/* esse fica sendo o pai do input geral da data */
+.input-data{
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.input-data .input-geral{
+  /* se a tela ficar pequena eles quebram automaticamente (grow,shrink,basis) */
+  flex: 1 1 300px;/*cada filho pega metade do espaço disponível */
+}
+
 
 
 
