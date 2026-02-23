@@ -43,7 +43,7 @@
 
       <div class="legenda">
         <img src="assets/icons/calendar.svg" alt="calendario">
-        <span>Sobre o evento</span>
+        <legend>Sobre o evento</legend>
       </div>
 
       <div class="input-geral">
@@ -54,19 +54,251 @@
       <div class="input-data">
         <div class="input-geral">
           <label for="date-inicio">Início</label>
-          <input type="date" name="date-inicio" id="date-inicio">
+          <input type="datetime-local" name="date-inicio" id="date-inicio" onclick="this.showPicker()">
         </div>
 
         <div class="input-geral">
           <label for="date-fim">Fim</label>
-          <input type="date" name="date-fim" id="date-fim">
+          <input type="datetime-local" name="date-fim" id="date-fim" onclick="this.showPicker()">
         </div>
 
+        
+      
+        <div class="input-geral">
+          <label for="type">Tipo</label>
+
+          <div class="tipo-alternante">
+            <input type="radio" name="mode" id="presencial" checked>
+            <label for="presencial" class="option">
+              <img src="assets/icons/building-2.svg" alt="imagem de um predio">
+              Presencial</label>
+
+            <input type="radio" name="mode" id="online">
+            <label for="online" class="option">
+              <img src="assets/icons/video.svg" alt="imagem de uma camera de video">
+              Online</label>
+          </div>
+
+        </div>
+
+        <div class="input-geral">
+          <label for="local">Local</label>
+          <input type="text" name="local" id="local" placeholder="Link ou endereço">
+        </div>
       </div>
 
+      <div class="input-geral input-description">
+        <label for="description">Descrição</label>
+        <textarea 
+          name="description" 
+          id="description"
+          rows="7"
+          placeholder=" Descreva sobre os detalhes do evento"></textarea> 
+      </div>
+
+      <section class="personalizacao">
+        <header class="legenda">
+          <img class="icon" src="assets/icons/paintbrush-vertical.svg" alt="picel de pintura na vertical">
+          <legend>Personalização</legend>
+        </header>
+
+        <div class="personalizados">
+          <p>Cor principal</p>
+
+          <div class="color-option">
+            <input type="radio" name="color" id="color1">
+            <label for="color1" class="color um"></label>
 
 
+            <input type="radio" name="color" id="color2">
+            <label for="color2" class="color dois"></label>
 
+            <input type="radio" name="color" id="color3">
+            <label for="color3" class="color tres"></label>
+
+            <input type="radio" name="color" id="color4">
+            <label for="color4" class="color quatro"></label>
+
+            <input type="radio" name="color" id="color5">
+            <label for="color5" class="color cinco"></label>
+
+            <input type="radio" name="color" id="color6">
+            <label for="color6" class="color seis"></label>
+
+            <input type="radio" name="color" id="color7">
+            <label for="color7" class="color sete"></label> 
+
+            <input type="radio" name="color" id="color8">
+            <label for="color8" class="color oito"></label>
+
+            <input type="radio" name="color" id="color9">
+            <label for="color9" class="color nove"></label>
+
+            <input type="radio" name="color" id="color10">
+            <label for="color10" class="color dez"></label>
+
+            <input type="radio" name="color" id="color11">
+            <label for="color11" class="color onze"></label>
+
+          </div>
+        </div>
+
+
+        <div class="tema">
+          <p>Tema do evento</p>
+
+          <div class="tema-grid">
+            <input type="radio" name="tema" id="aniversario" >
+            <label for="aniversario" class="card">
+
+              <img src="assets/images/Image.png" alt="Imagem de 
+              uma festa de aniversário colorida">
+
+              <span>Aniversário</span>
+
+            </label>
+
+            <input type="radio" name="tema" id="aniversario" >
+            <label for="aniversario" class="card">
+
+              <img src="assets/images/Image-1.png" alt="Imagem de 
+              uma festa de aniversário colorida infantil">
+
+              <span>Infantil</span>
+
+            </label>
+
+
+            <input type="radio" name="tema" id="aniversario" >
+            <label for="aniversario" class="card">
+
+              <img src="assets/images/Image-2.png" alt="Imagem de 
+              uma festa de formatura">
+
+              <span>Formatura</span>
+
+            </label>
+
+
+            <input type="radio" name="tema" id="aniversario" >
+            <label for="aniversario" class="card">
+
+              <img src="assets/images/Image-casamento.png" alt="Imagem de 
+              alianças de casamento">
+
+              <span>Casamento</span>
+
+            </label>
+
+
+            <input type="radio" name="tema" id="aniversario" >
+            <label for="aniversario" class="card">
+
+              <img src="assets/images/Image-3.png" alt="Imagem de 
+              um lenço umidecido representando um chá de bebê">
+
+              <span>Chá de bebê</span>
+            </label>
+
+
+            <input type="radio" name="tema" id="aniversario" >
+            <label for="aniversario" class="card">
+
+              <img src="assets/images/Image-4.png" alt="Imagem de 
+              uma cozinha">
+
+              <span>Chá de panelas</span>
+
+            </label>
+
+
+            <input type="radio" name="tema" id="aniversario" >
+            <label for="aniversario" class="card">
+
+              <img src="assets/images/Image-5.png" alt="Imagem de 
+              fitilios coloridos">
+
+              <span>Carnaval</span>
+
+            </label>
+
+            <input type="radio" name="tema" id="aniversario" >
+            <label for="aniversario" class="card">
+
+              <img src="assets/images/Image-6.png" alt="Imagem de 
+              um coelho em um ovo representando a páscoa">
+
+              <span>Páscoa</span>
+
+            </label>
+
+
+            <input type="radio" name="tema" id="aniversario" >
+            <label for="aniversario" class="card">
+
+              <img src="assets/images/Image-7.png" alt="Imagem de 
+              uma festa de São João">
+
+              <span>São João</span>
+
+            </label>
+
+
+            <input type="radio" name="tema" id="aniversario" >
+            <label for="aniversario" class="card">
+
+              <img src="assets/images/Image-8.png" alt="Imagem de 
+              uma Halloween">
+
+              <span>Halloween</span>
+
+            </label>
+
+
+            <input type="radio" name="tema" id="aniversario" >
+            <label for="aniversario" class="card">
+
+              <img src="assets/images/Image-9.png" alt="Imagem de 
+              uma caixas de presente representando natal">
+
+              <span>Natal</span>
+
+            </label>
+
+
+            <input type="radio" name="tema" id="aniversario" >
+            <label for="aniversario" class="card">
+
+              <img src="assets/images/Image-10.png" alt="Imagem de 
+              pessoas brindando">
+
+              <span>Outros</span>
+
+
+            </label>
+                
+          </div>
+
+          <div class="tema-estilo">
+            <p>Estilo</p>
+
+            <div class="estilo">
+              <input type="radio" name="style" id="escuro" checked>
+              <label for="escuro" class="option">Escuro</label>
+
+              <input type="radio" name="style" id="claro" checked>
+              <label for="claro" class="option">Claro</label>
+
+            </div>
+          </div>
+
+        </div>
+
+
+      
+      </section>
+
+   
     </form>
   </main>
 
@@ -76,30 +308,3 @@
 </head>
 
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

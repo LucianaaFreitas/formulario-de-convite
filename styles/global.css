@@ -46,16 +46,14 @@
 
   --font-baloo: 'Baloo 2', cursive;
   --heading-md: 700 1.75rem/1.5 var(--font-baloo);
-  --heading-sm: 600 1.130rem/1.5 var(--font-baloo);
+  --heading-sm: 600 1.5rem/1.5 var(--font-baloo);
 
   --font-open-sans: 'Open Sans', sans-serif;
-  --body-md: 300 1rem/1.5 var(--font-open-sans);
+  --body-md: 500 1rem/1.5 var(--font-open-sans);
   --body-sm: 300 0.875rem/1.5 var(--font-open-sans);
   --body-xs: 300 0.75rem/1.5 var(--font-open-sans);
  
         
-  
-  
 }
 
 
