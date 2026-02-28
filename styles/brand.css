@@ -69,7 +69,7 @@ main{
   background-color: var(--shape-body);
   border-radius: 20px;
 
-  padding: 20px;
+  padding: 80px 0 80px 0;
 
   overflow: auto; /*scrool só aqui*/
 
@@ -78,7 +78,7 @@ main{
 }
 
 .formularios {
-  max-width: 820px;
+  max-width: 842px;
   margin: 0 auto; /*centraliza*/
   padding: 40px;
   
@@ -160,6 +160,7 @@ legend{
 .input-geral label{
   font-size: 14px;
   color: var(--text-body);
+  font: var(--body-md);
 }
 
 /* esse fica sendo o pai do input geral da data */
@@ -274,8 +275,8 @@ input[type="datetime-local"] {
 }
 
 .color{
-  width: 55px;
-  height: 55px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   
 
@@ -362,8 +363,268 @@ input[type="datetime-local"] {
    /* box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); */
 }
 
-.estilo input{
+.personalizacao-opcoes{
+  display: grid;
+  /* divide a area sendo cada um o tamanho da coluna */
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px;
+  align-items: start;
+}
+
+#tema-toggle{
   display: none;
 }
+
+.estilo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-top: 9px;
+
+}
+
+.switch{
+  position: relative;
+  width: 64px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.slider{
+  position: absolute;
+  inset: 0;
+  background: var(--input-base);
+  border: 2px solid var(--shape-button);
+  border-radius: 999px;
+  transition: 0.3s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+
+  width: 24px;
+  height: 24px;
+
+  background: var(--input-stroke);
+  border-radius: 50%;
+
+  top: 3px;
+  left: 3px;
+
+  transition: 0.3s;
+}
+
+#tema-toggle:checked + .switch .slider {
+  background: var(--brand-light);
+}
+
+#tema-toggle:checked + .switch .slider::before {
+  transform: translateX(24px);
+}
+
+.teme-text::after {
+  content: "Escuro";
+  color: var(--text-heading);
+}
+
+/* usando o ~ para dizer que muda quem esta mais proximo, irmão imediato*/
+#tema-toggle:checked ~ .teme-text::after {
+  content: "Claro";
+}
+
+#arquivo{
+  display: none;
+}
+
+.file{
+  display: flex;
+  align-items:center;
+  gap: 12px;
+}
+
+.upload-button{
+  display: flex;
+  gap: 9px;
+  align-items: center;
+
+  background: var(--shape-button) ;
+
+  padding: 14px;
+
+  border-radius: 8px;
+
+  font: var(--body-md);
+  color: var(--text-heading);
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.file-upload{
+  display: flex;
+  gap: 10px;
+  flex-direction: row;
+  align-items: center;
+}
+
+.file-name{
+  color: var(--input-placeholder);
+  font: var(--text-body);
+
+  display: flex;
+ 
+}
+
+.dados-contato{
+  padding: 48px 0 48px 0;
+}
+
+.dados{
+  padding-top: 24px;
+}
+
+
+.error-message{
+  display: none;
+  
+  
+  
+  color: var(--danger);
+  font: var(--body-xs);
+  
+  
+}
+
+.input-geral input:invalid:not(:focus):not(:placeholder-shown)
++ .error-message {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.input-geral input:invalid:not(:focus):not(:placeholder-shown) {
+  border: 1px solid var(--danger);
+}
+
+.border{
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 2px solid var(--input-stroke);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.form-footer{
+  padding-bottom: 48px;
+  
+}
+
+.checkbox-item{
+  /* por que nao esta aplicando isso tudo? */
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 4px;
+
+  color: var(--text-body);
+  font: var(--body-md);
+
+  width: 100%;
+
+}
+
+.input-check{
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.checkbox-ui{
+  margin-top: 3px;
+  max-width: 18px;
+  height: 18px;
+
+  border-radius: 4px;              /* quadrado com cantos levemente arredondados */
+  border: 2px solid var(--input-stroke);
+  background: var(--input-base);
+
+  flex: 0 0 18px;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.input-check:checked + .checkbox-ui{
+  background: var(--brand-light);
+  border-color: var(--brand-light);
+}
+
+/* .input-check:checked + .checkbox-ui::after{
+  content: "";
+
+  display: block;
+
+  width: 5px;
+  height: 10px;
+
+  border: 2px solid #fff;
+  border-top: 0;
+  border-left: 0;
+
+  transform: translate(5px, 1px) rotate(45deg);
+} */
+
+.input-check:focus-visible + .checkbox-ui{
+  outline: 2px solid var(--brand-light);
+  outline-offset: 3px;
+}
+
+
+.checkbox-item span{
+  /* retirar a marcaçao do link */
+  flex: 1;
+} 
+
+.checkbox-item a{
+  color: var(--brand-light);
+  /* text-decoration:; */
+
+
+}
+
+.checkbox-item a{
+  text-decoration: underline;
+}
+
+.submit-button{
+  align-self: flex-end;
+  
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  
+  
+  
+  padding: 12px 30px;
+  
+  font: var(--body-md);
+  color: var(--text-heading);
+  background-color: var(--brand-dark);
+  border: none;
+  
+  border-radius: 8px;
+  
+  cursor: pointer;
+  
+}
+
+.submit-button:hover{
+  filter: brightness(0.9);
+}
+
+
 
 
